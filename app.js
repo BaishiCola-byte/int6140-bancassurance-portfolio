@@ -80,7 +80,7 @@ byId('export-workflow').addEventListener('click',()=>{
     const lines=text.match(/.{1,11}/gu)||[''];
     return lines.map((line,i)=>`<text x="${x}" y="${y+i*33}" fill="${color}" font-size="${fontSize}">${escape(line)}</text>`).join('');
   }
-  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860"><rect width="1440" height="860" fill="#eef4f6"/><g font-family="Microsoft YaHei,PingFang SC,sans-serif"><rect x="0" y="0" width="1440" height="150" fill="#102b3b"/><text x="64" y="70" fill="white" font-weight="700" font-size="36">银保培训与答疑：人机协作流程原型</text><text x="64" y="116" fill="#b8d5df" font-size="22">AI辅助起草 · 人员核对 · 团队共同审核</text>';
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860"><rect width="1440" height="860" fill="#eef4f6"/><g font-family="Microsoft YaHei,PingFang SC,sans-serif"><rect x="0" y="0" width="1440" height="150" fill="#102b3b"/><text x="64" y="70" fill="white" font-weight="700" font-size="36">银保培训与答疑：人机协作流程原型</text>';
   DATA.stages.forEach((s,i)=>{const x=54+i*345;svg+=`<rect x="${x}" y="190" width="310" height="572" rx="14" fill="white"/><rect x="${x}" y="190" width="310" height="76" rx="14" fill="#087f83"/><text x="${x+24}" y="240" fill="white" font-size="30" font-weight="700">${s.name}</text>`;
     svg+=textLines('AI辅助任务',x+24,312,'#087f83',18)+textLines(s.ai,x+24,353);
     svg+=textLines('人员责任',x+24,466,'#087f83',18)+textLines(s.person,x+24,507);
